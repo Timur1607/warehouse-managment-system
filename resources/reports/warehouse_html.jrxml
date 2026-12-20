@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="WarehouseCargoCardsHtml"
+        pageWidth="595"
+        pageHeight="842"
+        orientation="Portrait"
+        columnWidth="535"
+        leftMargin="30"
+        rightMargin="30"
+        topMargin="30"
+        bottomMargin="30"
+        whenNoDataType="AllSectionsNoDetail"
+        isIgnorePagination="true">
+
+    <property name="net.sf.jasperreports.export.html.remove.emtpy.space.between.rows"
+              value="true"/>
+
+    <style name="Base"
+           isDefault="true"
+           fontName="DejaVu Sans"
+           fontSize="9"/>
+
+    <queryString language="xPath">
+        /cargos/cargo
+    </queryString>
+
+    <field name="id" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='0']/text()"/>
+    </field>
+
+    <field name="name" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='1']/text()"/>
+    </field>
+
+    <field name="type" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='2']/text()"/>
+    </field>
+
+    <field name="quantity" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='3']/text()"/>
+    </field>
+
+    <field name="volume" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='4']/text()"/>
+    </field>
+
+    <field name="room" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='5']/text()"/>
+    </field>
+
+    <field name="rack" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='6']/text()"/>
+    </field>
+
+    <field name="contract" class="java.lang.String">
+        <property name="net.sf.jasperreports.xpath.field.expression"
+                  value="field[@index='7']/text()"/>
+    </field>
+
+    <!-- Заголовок отчёта -->
+
+    <title>
+        <band height="62">
+            <frame>
+                <reportElement
+                        x="0" y="0"
+                        width="535" height="50"
+                        mode="Opaque"
+                        backcolor="#123A47"/>
+
+                <staticText>
+                    <reportElement
+                            x="14" y="0"
+                            width="507" height="50"
+                            forecolor="#FFFFFF"/>
+
+                    <textElement
+                            textAlignment="Left"
+                            verticalAlignment="Middle">
+                        <font fontName="DejaVu Sans"
+                              size="19"
+                              isBold="true"/>
+                    </textElement>
+
+                    <text>ОТЧЁТ ПО ГРУЗАМ</text>
+                </staticText>
+            </frame>
+        </band>
+    </title>
+
+    <!-- Карточки грузов -->
+
+    <detail>
+        <band height="141" splitType="Prevent">
+
+            <frame>
+                <reportElement
+                        x="0" y="0"
+                        width="535" height="131"
+                        mode="Opaque"
+                        backcolor="#F5F8FA"/>
+
+                <box>
+                    <pen lineWidth="0.5"
+                         lineColor="#D4E1E6"/>
+                    <leftPen lineWidth="3.0"
+                             lineColor="#128C95"/>
+                </box>
+
+                <!-- Название и ID -->
+
+                <frame>
+                    <reportElement
+                            x="0" y="7"
+                            width="535" height="28"/>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="14" y="0"
+                                width="389" height="28"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="14"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{name}
+                        </textFieldExpression>
+                    </textField>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="412" y="0"
+                                width="109" height="28"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Right"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            "ID: " + ($F{id} == null ? "" : $F{id})
+                        </textFieldExpression>
+                    </textField>
+                </frame>
+
+                <!-- Разделительная линия -->
+
+                <line>
+                    <reportElement
+                            x="14" y="40"
+                            width="507" height="0"
+                            positionType="Float"
+                            forecolor="#D4E1E6"/>
+
+                    <graphicElement>
+                        <pen lineWidth="0.5"
+                             lineColor="#D4E1E6"/>
+                    </graphicElement>
+                </line>
+
+                <!-- Тип и количество -->
+
+                <frame>
+                    <reportElement
+                            x="0" y="47"
+                            width="535" height="25"
+                            positionType="Float"/>
+
+                    <staticText>
+                        <reportElement
+                                x="14" y="0"
+                                width="79" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Тип:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="96" y="0"
+                                width="164" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{type}
+                        </textFieldExpression>
+                    </textField>
+
+                    <staticText>
+                        <reportElement
+                                x="274" y="0"
+                                width="86" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Количество:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="363" y="0"
+                                width="158" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{quantity}
+                        </textFieldExpression>
+                    </textField>
+                </frame>
+
+                <!-- Объём и склад -->
+
+                <frame>
+                    <reportElement
+                            x="0" y="73"
+                            width="535" height="25"
+                            positionType="Float"/>
+
+                    <staticText>
+                        <reportElement
+                                x="14" y="0"
+                                width="79" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Объём:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="96" y="0"
+                                width="164" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{volume}
+                        </textFieldExpression>
+                    </textField>
+
+                    <staticText>
+                        <reportElement
+                                x="274" y="0"
+                                width="86" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Склад:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="363" y="0"
+                                width="158" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{room}
+                        </textFieldExpression>
+                    </textField>
+                </frame>
+
+                <!-- Стеллаж и договор -->
+
+                <frame>
+                    <reportElement
+                            x="0" y="99"
+                            width="535" height="25"
+                            positionType="Float"/>
+
+                    <staticText>
+                        <reportElement
+                                x="14" y="0"
+                                width="79" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Стеллаж:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="96" y="0"
+                                width="164" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{rack}
+                        </textFieldExpression>
+                    </textField>
+
+                    <staticText>
+                        <reportElement
+                                x="274" y="0"
+                                width="86" height="25"
+                                forecolor="#536779"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="9"
+                                  isBold="true"/>
+                        </textElement>
+
+                        <text>Договор:</text>
+                    </staticText>
+
+                    <textField
+                            isStretchWithOverflow="true"
+                            isBlankWhenNull="true">
+
+                        <reportElement
+                                x="363" y="0"
+                                width="158" height="25"
+                                forecolor="#253A52"/>
+
+                        <textElement
+                                textAlignment="Left"
+                                verticalAlignment="Middle">
+                            <font fontName="DejaVu Sans"
+                                  size="10"
+                                  isBold="false"/>
+                        </textElement>
+
+                        <textFieldExpression>
+                            $F{contract}
+                        </textFieldExpression>
+                    </textField>
+                </frame>
+
+            </frame>
+
+        </band>
+    </detail>
+
+</jasperReport>

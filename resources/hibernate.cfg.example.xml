@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://127.0.0.1:3306/warehouse
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">YOUR_PASSWORD</property>
+
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <mapping class="warehouse.model.Company"/>
+        <mapping class="warehouse.model.Contract"/>
+        <mapping class="warehouse.model.StorageRoom"/>
+        <mapping class="warehouse.model.Rack"/>
+        <mapping class="warehouse.model.CargoType"/>
+        <mapping class="warehouse.model.Cargo"/>
+
+    </session-factory>
+</hibernate-configuration>
